@@ -1,0 +1,13 @@
+{
+  "name": "contractguard-test-failure",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "typecheck": "node scripts/pass.cjs typecheck",
+    "test": "node scripts/fail.cjs test",
+    "build": "node scripts/pass.cjs build"
+  },
+  "devDependencies": {
+    "typescript": "5.7.3"
+  }
+}

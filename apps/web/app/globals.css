@@ -1,0 +1,307 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  --cg-orange: #ff5a1f;
+  --cg-orange-hover: #d94312;
+  --cg-orange-light: #ffb088;
+  --cg-orange-soft: #ffe3d3;
+  --cg-cream: #fff7ed;
+  --cg-offwhite: #faf7f2;
+  --cg-dark: #171512;
+  --cg-charcoal: #24211e;
+  --cg-text: #171512;
+  --cg-muted: #706b65;
+  --cg-border: #e8ded3;
+  --cg-green: #15803d;
+  --cg-yellow: #f3b22f;
+  --cg-red: #c2413a;
+  --surface: var(--cg-cream);
+  --paper: #fffdf8;
+  --ink: var(--cg-text);
+  --muted: var(--cg-muted);
+  --line: var(--cg-border);
+  --accent: var(--cg-orange);
+  --night: var(--cg-dark);
+  background: var(--surface);
+  color: var(--ink);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 14% 0%, rgba(255, 90, 31, 0.14), transparent 30rem),
+    radial-gradient(circle at 84% 8%, rgba(255, 176, 136, 0.24), transparent 28rem),
+    linear-gradient(180deg, var(--cg-cream) 0%, var(--cg-offwhite) 52%, #fffdf8 100%);
+  color: var(--ink);
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  text-rendering: geometricPrecision;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+::selection {
+  background: rgba(255, 90, 31, 0.22);
+}
+
+a,
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+:focus-visible {
+  outline: 3px solid rgba(255, 90, 31, 0.35);
+  outline-offset: 3px;
+}
+
+.marketing-grid {
+  background-image:
+    linear-gradient(rgba(23, 21, 18, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(23, 21, 18, 0.055) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+.cg-page-enter {
+  animation: page-enter 260ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.scroll-reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition:
+    opacity 720ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    transform 720ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.scroll-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.cg-card {
+  border: 1px solid var(--cg-border);
+  border-radius: 24px;
+  background: var(--paper);
+  box-shadow: 0 1px 2px rgba(23, 21, 18, 0.08);
+  transition:
+    transform 240ms ease,
+    border-color 240ms ease,
+    box-shadow 240ms ease;
+}
+
+.cg-card:hover {
+  border-color: rgba(255, 90, 31, 0.38);
+  box-shadow: 0 18px 42px rgba(23, 21, 18, 0.11);
+  transform: translateY(-4px);
+}
+
+.hero-rise {
+  opacity: 0;
+  transform: translateY(18px);
+  animation: hero-rise 720ms cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+  animation-delay: var(--hero-delay, 0ms);
+}
+
+.hero-product-card {
+  opacity: 0;
+  transform: translateY(18px) scale(0.98) rotate(-1.2deg);
+  animation:
+    hero-product-in 760ms cubic-bezier(0.2, 0.8, 0.2, 1) 650ms forwards,
+    hero-float 7s ease-in-out 1.6s infinite;
+}
+
+.mockup-step {
+  opacity: 0;
+  transform: translateY(12px);
+  animation: step-in 640ms cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+.mockup-step:nth-child(1) {
+  animation-delay: 900ms;
+}
+
+.mockup-step:nth-child(2) {
+  animation-delay: 1200ms;
+}
+
+.mockup-step:nth-child(3) {
+  animation-delay: 1500ms;
+}
+
+.mockup-step:nth-child(4) {
+  animation-delay: 1800ms;
+}
+
+.mockup-step:nth-child(5) {
+  animation-delay: 2000ms;
+}
+
+.mockup-step:nth-child(6) {
+  animation-delay: 2200ms;
+}
+
+.diff-line {
+  opacity: 0;
+  transform: translateX(-8px);
+  animation: diff-line-in 540ms ease forwards;
+}
+
+.diff-line-new {
+  animation-delay: 280ms;
+}
+
+.agent-status,
+.pipeline-node,
+.pr-row {
+  opacity: 0;
+  transform: translateY(10px);
+  animation: step-in 560ms cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+  animation-delay: var(--item-delay, 0ms);
+}
+
+.agent-pulse {
+  animation: agent-pulse 1.8s ease-in-out infinite;
+}
+
+.pipeline-track::before {
+  content: "";
+  position: absolute;
+  left: 1.65rem;
+  top: 2.25rem;
+  bottom: 2.25rem;
+  width: 2px;
+  background: linear-gradient(var(--cg-orange), rgba(21, 128, 61, 0.7));
+  transform-origin: top;
+  animation: pipeline-grow 2.8s ease forwards;
+}
+
+.orange-underline {
+  background-image: linear-gradient(transparent 58%, rgba(255, 90, 31, 0.24) 58%);
+  border-radius: 0.25rem;
+}
+
+.nav-progress {
+  transform-origin: left;
+  transform: scaleX(var(--scroll-progress, 0));
+}
+
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes hero-rise {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes hero-product-in {
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1) rotate(-1.2deg);
+  }
+}
+
+@keyframes hero-float {
+  0%,
+  100% {
+    transform: translateY(0) scale(1) rotate(-1.2deg);
+  }
+
+  50% {
+    transform: translateY(-6px) scale(1) rotate(-1.2deg);
+  }
+}
+
+@keyframes step-in {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes diff-line-in {
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes agent-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(255, 90, 31, 0.35);
+  }
+
+  50% {
+    box-shadow: 0 0 0 8px rgba(255, 90, 31, 0);
+  }
+}
+
+@keyframes pipeline-grow {
+  from {
+    transform: scaleY(0);
+  }
+
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .mockup-step {
+    opacity: 1;
+    transform: none;
+  }
+
+  .cg-page-enter,
+  .hero-rise,
+  .hero-product-card,
+  .diff-line,
+  .agent-status,
+  .pipeline-node,
+  .pr-row,
+  .agent-pulse,
+  .scroll-reveal {
+    opacity: 1;
+    transform: none;
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .pipeline-track::before {
+    animation: none !important;
+  }
+}

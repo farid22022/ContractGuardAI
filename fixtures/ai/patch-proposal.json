@@ -1,0 +1,11 @@
+{
+  "summary": "Use `primaryEmail` in the affected customer page instead of the removed `email` property.",
+  "files": [
+    {
+      "path": "src/app/customer/page.tsx",
+      "diff": "--- a/src/app/customer/page.tsx\n+++ b/src/app/customer/page.tsx\n@@\n-  console.log(user.email);\n+  console.log(user.primaryEmail);"
+    }
+  ],
+  "confidence": "HIGH",
+  "risk": "LOW"
+}

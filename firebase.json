@@ -1,0 +1,20 @@
+{
+  "apphosting": [
+    {
+      "backendId": "contractguard-web",
+      "rootDir": "apps/web",
+      "ignore": [
+        "node_modules",
+        ".git",
+        "firebase-debug.log",
+        "firebase-debug.*.log",
+        ".next",
+        "apps/api/dist",
+        "apps/web/.next",
+        "coverage",
+        "*.log",
+        "*.tsbuildinfo"
+      ]
+    }
+  ]
+}

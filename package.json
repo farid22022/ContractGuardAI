@@ -1,0 +1,40 @@
+{
+  "name": "contractguard-ai",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Local-first developer platform for detecting breaking API contract changes and preparing repairs.",
+  "packageManager": "pnpm@10.29.3",
+  "scripts": {
+    "postinstall": "pnpm db:generate",
+    "dev": "concurrently -n api,web -c cyan,magenta \"pnpm --filter api start:dev\" \"pnpm --filter web dev\"",
+    "dev:generate": "pnpm db:generate",
+    "prebuild": "pnpm db:generate",
+    "build": "pnpm -r build",
+    "lint": "pnpm -r lint",
+    "pretest": "pnpm db:generate",
+    "test": "pnpm -r test",
+    "check": "pnpm db:generate && pnpm lint && pnpm test && pnpm build",
+    "security:scan": "node scripts/phase10-secret-scan.mjs",
+    "evaluate": "node scripts/phase10-evaluate.mjs",
+    "release:audit": "pnpm security:scan && pnpm evaluate && pnpm lint && pnpm test && pnpm build",
+    "firebase:deploy": "firebase deploy --project contractguardai-kucse --only apphosting:contractguard-web",
+    "db:generate": "cross-env CHECKPOINT_DISABLE=1 PRISMA_HIDE_UPDATE_MESSAGE=1 prisma generate --schema prisma/schema.prisma",
+    "db:migrate": "cross-env CHECKPOINT_DISABLE=1 PRISMA_HIDE_UPDATE_MESSAGE=1 prisma migrate deploy --schema prisma/schema.prisma",
+    "db:studio": "cross-env CHECKPOINT_DISABLE=1 PRISMA_HIDE_UPDATE_MESSAGE=1 prisma studio --schema prisma/schema.prisma",
+    "db:seed": "tsx prisma/seed.ts",
+    "format": "prettier --write ."
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.1",
+    "concurrently": "^9.1.2",
+    "cross-env": "^7.0.3",
+    "prettier": "^3.4.2",
+    "prisma": "^6.3.1",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.3"
+  },
+  "dependencies": {
+    "@prisma/client": "^6.3.1",
+    "bcryptjs": "^2.4.3"
+  }
+}

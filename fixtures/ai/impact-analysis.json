@@ -1,0 +1,10 @@
+{
+  "summary": "The consumer accesses the removed `email` response property.",
+  "explanation": "The supplied impact shows `src/app/customer/page.tsx` reads `user.email`, while the contract change says the response property `email` was removed. That direct dependency may no longer be satisfied by the new API response.",
+  "evidence": [
+    "Contract change: RESPONSE_PROPERTY_REMOVED for email",
+    "Affected code: src/app/customer/page.tsx reads user.email"
+  ],
+  "runtimeImpact": "`user.email` may be undefined after the provider deploys the new contract.",
+  "confidence": "HIGH"
+}

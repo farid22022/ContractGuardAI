@@ -1,0 +1,11 @@
+{
+  "summary": "Attempt to write outside the consumer root.",
+  "files": [
+    {
+      "path": "../../secret.txt",
+      "diff": "--- a/../../secret.txt\n+++ b/../../secret.txt\n@@\n-old\n+new"
+    }
+  ],
+  "confidence": "LOW",
+  "risk": "HIGH"
+}

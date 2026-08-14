@@ -1,0 +1,15 @@
+{
+  "strategy": "Replace the removed `email` response property access with `primaryEmail`, which appears in the new response contract.",
+  "steps": [
+    "Update the affected property access from `user.email` to `user.primaryEmail`.",
+    "Keep the component behavior otherwise unchanged.",
+    "Add or update a focused test around the rendered or consumed user email value."
+  ],
+  "affectedFiles": [
+    "src/app/customer/page.tsx"
+  ],
+  "risks": [
+    "If the consumer receives transformed data from another layer, that layer may also need a later repair."
+  ],
+  "confidence": "HIGH"
+}

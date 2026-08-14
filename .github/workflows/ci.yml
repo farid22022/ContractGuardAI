@@ -1,0 +1,62 @@
+name: ContractGuard CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    env:
+      DATABASE_URL: mysql://contractguard:contractguard_ci_password@127.0.0.1:3306/contractguard
+      JWT_SECRET: ci-secret
+      ENCRYPTION_KEY: ci-encryption-secret
+      FRONTEND_URL: http://localhost:3000
+      NEXT_PUBLIC_API_URL: http://localhost:4000/api
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_DATABASE: contractguard
+          MYSQL_USER: contractguard
+          MYSQL_PASSWORD: contractguard_ci_password
+          MYSQL_ROOT_PASSWORD: root
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -uroot -proot"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=10
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.29.3
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - run: pnpm db:migrate
+
+      - run: pnpm --filter api lint
+
+      - run: pnpm --filter web lint
+
+      - run: pnpm --filter api test
+        env:
+          NODE_ENV: test
+          GITHUB_MOCK: 1
+          VALIDATION_MOCK_DOCKER: 1
+
+      - run: pnpm build
+
+      - run: pnpm audit --audit-level high
+        continue-on-error: true

@@ -1,0 +1,10 @@
+{
+  "framework": "UNKNOWN",
+  "tests": [
+    {
+      "filePath": "src/app/customer/page.test.tsx",
+      "testCode": "it('uses the primary email field from the v2 user response', async () => {\n  const user = { id: '123', name: 'Farid', primaryEmail: 'farid@example.com' };\n  expect(user.primaryEmail).toBe('farid@example.com');\n});",
+      "reason": "This focuses on the contract dependency introduced by the repair and avoids claiming that the project test suite has already run."
+    }
+  ]
+}

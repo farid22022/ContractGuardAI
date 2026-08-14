@@ -1,0 +1,1431 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+enum ConsumerType {
+  FRONTEND
+  BACKEND
+  SERVICE
+}
+
+enum ConsumerLanguage {
+  JAVASCRIPT
+  TYPESCRIPT
+}
+
+enum PackageManager {
+  NPM
+  PNPM
+  YARN
+}
+
+enum SpecificationFormat {
+  JSON
+  YAML
+}
+
+enum ContractSource {
+  UPLOAD
+  LOCAL
+  GITHUB
+}
+
+enum ContractChangeCategory {
+  ENDPOINT
+  PARAMETER
+  REQUEST_BODY
+  RESPONSE
+  SCHEMA
+  SECURITY
+  PROPERTY
+  ENUM
+  SERVER
+}
+
+enum ContractChangeType {
+  ENDPOINT_ADDED
+  ENDPOINT_REMOVED
+  METHOD_ADDED
+  METHOD_REMOVED
+  PARAMETER_ADDED
+  PARAMETER_REMOVED
+  REQUIRED_PARAMETER_ADDED
+  PARAMETER_TYPE_CHANGED
+  PARAMETER_NULLABILITY_CHANGED
+  PARAMETER_ENUM_VALUE_ADDED
+  PARAMETER_ENUM_VALUE_REMOVED
+  REQUEST_PROPERTY_ADDED
+  REQUEST_PROPERTY_REMOVED
+  REQUEST_PROPERTY_TYPE_CHANGED
+  REQUIRED_REQUEST_PROPERTY_ADDED
+  REQUIRED_REQUEST_PROPERTY_REMOVED
+  REQUEST_PROPERTY_NULLABILITY_CHANGED
+  REQUEST_ENUM_VALUE_ADDED
+  REQUEST_ENUM_VALUE_REMOVED
+  REQUEST_CONTENT_TYPE_CHANGED
+  RESPONSE_ADDED
+  RESPONSE_REMOVED
+  RESPONSE_PROPERTY_ADDED
+  RESPONSE_PROPERTY_REMOVED
+  RESPONSE_PROPERTY_TYPE_CHANGED
+  RESPONSE_PROPERTY_NULLABILITY_CHANGED
+  RESPONSE_PROPERTY_REQUIRED_CHANGED
+  RESPONSE_ENUM_VALUE_ADDED
+  RESPONSE_ENUM_VALUE_REMOVED
+  RESPONSE_CONTENT_TYPE_CHANGED
+  SCHEMA_PROPERTY_ADDED
+  SCHEMA_PROPERTY_REMOVED
+  SCHEMA_PROPERTY_TYPE_CHANGED
+  SCHEMA_REQUIRED_PROPERTY_ADDED
+  SCHEMA_REQUIRED_PROPERTY_REMOVED
+  SCHEMA_ENUM_VALUE_ADDED
+  SCHEMA_ENUM_VALUE_REMOVED
+  SCHEMA_NULLABILITY_CHANGED
+  SECURITY_REQUIREMENT_ADDED
+  SECURITY_REQUIREMENT_REMOVED
+  SERVER_CHANGED
+  OPERATION_ID_CHANGED
+  TAGS_CHANGED
+}
+
+enum ChangeSeverity {
+  CRITICAL
+  HIGH
+  MEDIUM
+  LOW
+  INFO
+}
+
+enum FindingStatus {
+  OPEN
+  RESOLVED
+  IGNORED
+}
+
+enum ScanStatus {
+  PENDING
+  RUNNING
+  COMPLETED
+  FAILED
+}
+
+enum ScanSourceType {
+  LOCAL
+  ZIP
+}
+
+enum ScanFileStatus {
+  SCANNED
+  SKIPPED
+  FAILED
+}
+
+enum SourceLanguage {
+  JAVASCRIPT
+  TYPESCRIPT
+  JSX
+  TSX
+}
+
+enum ApiUsageType {
+  ENDPOINT_CALL
+  RESPONSE_PROPERTY
+  REQUEST_PROPERTY
+  TYPE_REFERENCE
+  ENUM_REFERENCE
+  API_CLIENT
+  UNKNOWN
+}
+
+enum PropertyAccessType {
+  DIRECT
+  OPTIONAL
+  ELEMENT
+  DESTRUCTURED
+  DYNAMIC
+}
+
+enum ImpactConfidence {
+  HIGH
+  MEDIUM
+  LOW
+}
+
+enum ImpactStatus {
+  OPEN
+  REVIEWED
+  FALSE_POSITIVE
+}
+
+enum AiRunStatus {
+  PENDING
+  RUNNING
+  COMPLETED
+  FAILED
+  TIMEOUT
+  CANCELLED
+}
+
+enum AgentTaskType {
+  IMPACT_ANALYSIS
+  REPAIR_PLANNING
+  PATCH_PROPOSAL
+  TEST_PROPOSAL
+  VALIDATION_ANALYSIS
+}
+
+enum AgentTaskStatus {
+  PENDING
+  RUNNING
+  COMPLETED
+  FAILED
+  TIMEOUT
+  CANCELLED
+}
+
+enum AiConfidence {
+  HIGH
+  MEDIUM
+  LOW
+}
+
+enum RepairRisk {
+  LOW
+  MEDIUM
+  HIGH
+}
+
+enum RepairProposalStatus {
+  PROPOSED
+  APPROVED
+  REJECTED
+  SUPERSEDED
+  STALE
+  INVALID
+}
+
+enum TestProposalStatus {
+  PROPOSED
+  APPROVED
+  REJECTED
+}
+
+enum RepairReviewDecision {
+  APPROVED
+  REJECTED
+}
+
+enum RepairAuditAction {
+  AI_GENERATED
+  REVIEWED
+  APPROVED
+  REJECTED
+}
+
+enum RepairRunStatus {
+  PENDING
+  PREPARING
+  PATCHING
+  INSTALLING
+  TYPECHECKING
+  LINTING
+  TESTING
+  BUILDING
+  CONTRACT_TESTING
+  PACT_TESTING
+  SCANNING
+  VERIFYING
+  COMPLETED
+  FAILED
+  TIMEOUT
+  CANCELLED
+  CLEANUP_FAILED
+}
+
+enum ValidationStage {
+  SETUP
+  BASELINE
+  PATCH
+  INSTALL
+  LINT
+  TYPECHECK
+  TEST
+  BUILD
+  CONTRACT_TEST
+  PACT_TEST
+  POST_SCAN
+  VERIFY
+  CLEANUP
+}
+
+enum ValidationRunStatus {
+  PENDING
+  RUNNING
+  PASSED
+  FAILED
+  SKIPPED
+  TIMEOUT
+}
+
+enum ValidationOverallStatus {
+  PASSED
+  FAILED
+  PARTIAL
+  NOT_VALIDATED
+}
+
+enum ValidationArtifactType {
+  LOG
+  TEST_REPORT
+  BUILD_REPORT
+  COVERAGE_REPORT
+  PACT_RESULT
+  DIFF
+  ERROR_REPORT
+  CONTRACT_REPORT
+  SCAN_REPORT
+  JSON_REPORT
+}
+
+enum PatchApplicationStatus {
+  PENDING
+  APPLIED
+  FAILED
+  REJECTED
+}
+
+enum PactValidationStatus {
+  PASSED
+  FAILED
+  SKIPPED
+  NOT_CONFIGURED
+}
+
+enum RepairVerificationStatus {
+  VERIFIED
+  PARTIALLY_VERIFIED
+  FAILED
+  NOT_VALIDATED
+}
+
+enum RepairImpactResolution {
+  RESOLVED
+  AFFECTED
+  UNKNOWN
+}
+
+enum ValidationAuditAction {
+  VALIDATION_STARTED
+  WORKSPACE_CREATED
+  PATCH_APPLIED
+  PATCH_REJECTED
+  BASELINE_STARTED
+  BASELINE_COMPLETED
+  TYPECHECK_STARTED
+  TYPECHECK_COMPLETED
+  LINT_STARTED
+  LINT_COMPLETED
+  TEST_STARTED
+  TEST_COMPLETED
+  BUILD_STARTED
+  BUILD_COMPLETED
+  CONTRACT_TEST_STARTED
+  CONTRACT_TEST_COMPLETED
+  PACT_TEST_STARTED
+  PACT_TEST_COMPLETED
+  POST_SCAN_STARTED
+  POST_SCAN_COMPLETED
+  VALIDATION_COMPLETED
+  VALIDATION_FAILED
+  VALIDATION_CANCELLED
+  CLEANUP_COMPLETED
+  CLEANUP_FAILED
+}
+
+enum GitHubConnectionStatus {
+  ACTIVE
+  DISCONNECTED
+  ERROR
+  REVOKED
+}
+
+enum GitHubRepositoryStatus {
+  CONNECTED
+  SYNCING
+  SYNCED
+  ERROR
+  DISCONNECTED
+}
+
+enum RepositoryRole {
+  PROVIDER
+  CONSUMER
+  BOTH
+}
+
+enum GitHubRepairBranchStatus {
+  CREATING
+  CREATED
+  PUSHED
+  STALE
+  FAILED
+  DELETED
+}
+
+enum GitHubPullRequestStatus {
+  OPEN
+  CLOSED
+  MERGED
+  DRAFT
+  ERROR
+}
+
+enum GitHubCheckRunStatus {
+  QUEUED
+  IN_PROGRESS
+  COMPLETED
+  UNKNOWN
+}
+
+enum GitHubCheckConclusion {
+  SUCCESS
+  FAILURE
+  NEUTRAL
+  CANCELLED
+  SKIPPED
+  TIMED_OUT
+  ACTION_REQUIRED
+  UNKNOWN
+}
+
+enum GitHubWebhookEventStatus {
+  RECEIVED
+  PROCESSED
+  IGNORED
+  FAILED
+}
+
+enum GitHubOperationType {
+  CONNECT
+  DISCONNECT
+  SYNC_REPOSITORIES
+  CONNECT_REPOSITORY
+  ANALYSIS_STARTED
+  ANALYSIS_COMPLETED
+  ANALYSIS_FAILED
+  CREATE_BRANCH
+  CREATE_COMMIT
+  CREATE_DRAFT_PR
+  SYNC_PR
+  WEBHOOK_RECEIVED
+  WEBHOOK_PROCESSED
+}
+
+enum GitHubOperationStatus {
+  PENDING
+  SUCCESS
+  BLOCKED
+  FAILED
+}
+
+enum GitHubAnalysisStatus {
+  QUEUED
+  CLONING
+  PARSING
+  COMPARING
+  SCANNING
+  AI_ANALYSIS
+  PATCH_GENERATION
+  VALIDATING
+  READY_FOR_REVIEW
+  COMPLETED
+  FAILED
+}
+
+enum GitHubAnalysisStepName {
+  REPOSITORY_FETCHED
+  OPENAPI_FOUND
+  CONTRACT_COMPARED
+  BREAKING_CHANGES_DETECTED
+  CONSUMER_SCANNED
+  IMPACT_IDENTIFIED
+  AI_ANALYSIS_COMPLETED
+  REPAIR_GENERATED
+  VALIDATION_READY
+}
+
+enum GitHubAnalysisStepStatus {
+  PENDING
+  RUNNING
+  PASSED
+  SKIPPED
+  FAILED
+}
+
+enum NotificationType {
+  BREAKING_CHANGE_DETECTED
+  ANALYSIS_COMPLETED
+  VALIDATION_COMPLETED
+  VALIDATION_FAILED
+  REPAIR_READY
+  PR_CREATED
+  PR_MERGED
+  ANALYSIS_FAILED
+}
+
+enum ActivityResult {
+  SUCCESS
+  WARNING
+  FAILED
+  INFO
+}
+
+model User {
+  id                  String               @id @default(cuid())
+  name                String               @db.VarChar(120)
+  email               String               @unique @db.VarChar(255)
+  passwordHash        String               @db.VarChar(255)
+  projects            Project[]
+  repairReviews       RepairReview[]
+  repairAuditLogs     RepairAuditLog[]
+  validationAuditLogs ValidationAuditLog[]
+  githubConnections   GitHubConnection[]
+  githubOperations    GitHubOperation[]
+  githubAnalyses      GitHubAnalysis[]
+  notifications        Notification[]
+  activityLogs         ActivityLog[]
+  passwordResetTokens  PasswordResetToken[]
+  createdAt           DateTime             @default(now())
+  updatedAt           DateTime             @updatedAt
+
+  @@index([email])
+}
+
+model PasswordResetToken {
+  id        String    @id @default(cuid())
+  userId    String
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tokenHash String    @unique @db.Char(64)
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  @@index([userId])
+  @@index([expiresAt])
+  @@index([usedAt])
+}
+
+model Project {
+  id                  String               @id @default(cuid())
+  name                String               @db.VarChar(120)
+  description         String?              @db.Text
+  ownerId             String
+  owner               User                 @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  providers           ApiProvider[]
+  consumers           Consumer[]
+  findings            Finding[]
+  aiRuns              AiRun[]
+  repairRuns          RepairRun[]
+  validationAuditLogs ValidationAuditLog[]
+  githubRepositoryId  String?
+  githubRepository    GitHubRepository?    @relation(fields: [githubRepositoryId], references: [id], onDelete: SetNull)
+  repositoryConfigs   RepositoryConfiguration[]
+  githubOperations    GitHubOperation[]
+  githubAnalyses      GitHubAnalysis[]
+  activityLogs         ActivityLog[]
+  createdAt           DateTime             @default(now())
+  updatedAt           DateTime             @updatedAt
+
+  @@index([ownerId])
+  @@index([githubRepositoryId])
+}
+
+model ApiProvider {
+  id          String     @id @default(cuid())
+  name        String     @db.VarChar(120)
+  description String?    @db.Text
+  baseUrl     String?    @db.VarChar(500)
+  projectId   String
+  project     Project    @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  contracts   Contract[]
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+
+  @@index([projectId])
+}
+
+model Contract {
+  id          String            @id @default(cuid())
+  name        String            @db.VarChar(120)
+  description String?           @db.Text
+  providerId  String
+  provider    ApiProvider       @relation(fields: [providerId], references: [id], onDelete: Cascade)
+  versions    ContractVersion[]
+  changes     ContractChange[]
+  createdAt   DateTime          @default(now())
+  updatedAt   DateTime          @updatedAt
+
+  @@index([providerId])
+}
+
+model ContractVersion {
+  id                      String              @id @default(cuid())
+  contractId              String
+  contract                Contract            @relation(fields: [contractId], references: [id], onDelete: Cascade)
+  versionLabel            String              @db.VarChar(120)
+  specification           String              @db.LongText
+  normalizedSpecification String              @db.LongText
+  specificationFormat     SpecificationFormat
+  openapiVersion          String              @db.VarChar(20)
+  contentHash             String              @db.Char(64)
+  source                  ContractSource      @default(UPLOAD)
+  commitSha               String?             @db.VarChar(100)
+  oldChanges              ContractChange[]    @relation("OldVersionChanges")
+  newChanges              ContractChange[]    @relation("NewVersionChanges")
+  createdAt               DateTime            @default(now())
+
+  @@unique([contractId, versionLabel])
+  @@unique([contractId, contentHash])
+  @@index([contractId])
+}
+
+model ContractChange {
+  id           String                 @id @default(cuid())
+  contractId   String
+  contract     Contract               @relation(fields: [contractId], references: [id], onDelete: Cascade)
+  oldVersionId String
+  oldVersion   ContractVersion        @relation("OldVersionChanges", fields: [oldVersionId], references: [id], onDelete: Restrict)
+  newVersionId String
+  newVersion   ContractVersion        @relation("NewVersionChanges", fields: [newVersionId], references: [id], onDelete: Restrict)
+  comparisonId String                 @db.Char(64)
+  fingerprint  String                 @db.Char(64)
+  changeType   ContractChangeType
+  category     ContractChangeCategory
+  severity     ChangeSeverity
+  breaking     Boolean
+  path         String?                @db.VarChar(500)
+  method       String?                @db.VarChar(20)
+  location     Json?
+  oldValue     Json?
+  newValue     Json?
+  summary      String                 @db.VarChar(500)
+  description  String                 @db.Text
+  findings     Finding[]
+  impacts      ConsumerImpact[]
+  aiRuns       AiRun[]
+  createdAt    DateTime               @default(now())
+
+  @@unique([contractId, oldVersionId, newVersionId, fingerprint], map: "ContractChange_pair_fingerprint_key")
+  @@index([contractId, oldVersionId, newVersionId], map: "ContractChange_pair_idx")
+  @@index([comparisonId], map: "ContractChange_comparison_idx")
+}
+
+model Finding {
+  id               String         @id @default(cuid())
+  projectId        String
+  project          Project        @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  contractChangeId String         @unique
+  contractChange   ContractChange @relation(fields: [contractChangeId], references: [id], onDelete: Cascade)
+  title            String         @db.VarChar(255)
+  description      String         @db.Text
+  severity         ChangeSeverity
+  status           FindingStatus  @default(OPEN)
+  createdAt        DateTime       @default(now())
+  updatedAt        DateTime       @updatedAt
+
+  @@index([projectId])
+  @@index([status])
+  @@index([severity])
+}
+
+model Consumer {
+  id                  String                  @id @default(cuid())
+  name                String                  @db.VarChar(120)
+  description         String?                 @db.Text
+  type                ConsumerType
+  repositoryUrl       String?                 @db.VarChar(500)
+  localPath           String?                 @db.VarChar(500)
+  language            ConsumerLanguage
+  framework           String?                 @db.VarChar(120)
+  packageManager      PackageManager
+  projectId           String
+  project             Project                 @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  scans               Scan[]
+  apiUsages           ApiUsage[]
+  impacts             ConsumerImpact[]
+  aiRuns              AiRun[]
+  projectProfile      ConsumerProjectProfile?
+  repairRuns          RepairRun[]
+  validationAuditLogs ValidationAuditLog[]
+  githubRepositoryId  String?
+  githubRepository    GitHubRepository?       @relation(fields: [githubRepositoryId], references: [id], onDelete: SetNull)
+  createdAt           DateTime                @default(now())
+  updatedAt           DateTime                @updatedAt
+
+  @@index([projectId])
+  @@index([githubRepositoryId])
+}
+
+model Scan {
+  id           String           @id @default(cuid())
+  consumerId   String
+  consumer     Consumer         @relation(fields: [consumerId], references: [id], onDelete: Cascade)
+  status       ScanStatus       @default(PENDING)
+  sourceType   ScanSourceType
+  rootPath     String?          @db.VarChar(1000)
+  startedAt    DateTime?
+  completedAt  DateTime?
+  durationMs   Int?
+  filesScanned Int              @default(0)
+  filesSkipped Int              @default(0)
+  usagesFound  Int              @default(0)
+  impactsFound Int              @default(0)
+  errorMessage String?          @db.Text
+  files        ScanFile[]
+  apiUsages    ApiUsage[]
+  impacts      ConsumerImpact[]
+  createdAt    DateTime         @default(now())
+
+  @@index([consumerId])
+  @@index([status])
+  @@index([createdAt])
+}
+
+model ScanFile {
+  id           String         @id @default(cuid())
+  scanId       String
+  scan         Scan           @relation(fields: [scanId], references: [id], onDelete: Cascade)
+  filePath     String         @db.VarChar(1000)
+  language     SourceLanguage
+  size         Int
+  status       ScanFileStatus
+  errorMessage String?        @db.VarChar(500)
+  createdAt    DateTime       @default(now())
+
+  @@index([scanId])
+  @@index([status])
+}
+
+model ApiUsage {
+  id            String              @id @default(cuid())
+  scanId        String
+  scan          Scan                @relation(fields: [scanId], references: [id], onDelete: Cascade)
+  consumerId    String
+  consumer      Consumer            @relation(fields: [consumerId], references: [id], onDelete: Cascade)
+  filePath      String              @db.VarChar(1000)
+  lineNumber    Int
+  columnNumber  Int
+  symbol        String?             @db.VarChar(255)
+  usageType     ApiUsageType
+  endpoint      String?             @db.VarChar(500)
+  httpMethod    String?             @db.VarChar(20)
+  propertyPath  String?             @db.VarChar(500)
+  accessType    PropertyAccessType?
+  dynamicAccess Boolean             @default(false)
+  confidence    ImpactConfidence    @default(MEDIUM)
+  snippet       String?             @db.Text
+  createdAt     DateTime            @default(now())
+
+  @@index([scanId])
+  @@index([consumerId])
+  @@index([httpMethod, endpoint], map: "ApiUsage_endpoint_idx")
+  @@index([propertyPath], map: "ApiUsage_property_idx")
+}
+
+model ConsumerImpact {
+  id               String           @id @default(cuid())
+  consumerId       String
+  consumer         Consumer         @relation(fields: [consumerId], references: [id], onDelete: Cascade)
+  contractChangeId String
+  contractChange   ContractChange   @relation(fields: [contractChangeId], references: [id], onDelete: Cascade)
+  scanId           String
+  scan             Scan             @relation(fields: [scanId], references: [id], onDelete: Cascade)
+  filePath         String           @db.VarChar(1000)
+  lineNumber       Int
+  columnNumber     Int
+  symbol           String?          @db.VarChar(255)
+  usageType        ApiUsageType
+  propertyPath     String?          @db.VarChar(500)
+  endpoint         String?          @db.VarChar(500)
+  httpMethod       String?          @db.VarChar(20)
+  confidence       ImpactConfidence
+  status           ImpactStatus     @default(OPEN)
+  message          String           @db.VarChar(1000)
+  snippet          String?          @db.Text
+  aiRuns           AiRun[]
+  repairProposals  RepairProposal[]
+  createdAt        DateTime         @default(now())
+  updatedAt        DateTime         @updatedAt
+
+  @@index([consumerId])
+  @@index([contractChangeId])
+  @@index([scanId])
+  @@index([status])
+}
+
+model ConsumerProjectProfile {
+  id             String   @id @default(cuid())
+  consumerId     String   @unique
+  consumer       Consumer @relation(fields: [consumerId], references: [id], onDelete: Cascade)
+  language       String   @db.VarChar(120)
+  framework      String?  @db.VarChar(120)
+  apiClient      String?  @db.VarChar(120)
+  testFramework  String?  @db.VarChar(120)
+  packageManager String   @db.VarChar(40)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+}
+
+model AiRun {
+  id               String           @id @default(cuid())
+  projectId        String
+  project          Project          @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  consumerId       String
+  consumer         Consumer         @relation(fields: [consumerId], references: [id], onDelete: Cascade)
+  contractChangeId String
+  contractChange   ContractChange   @relation(fields: [contractChangeId], references: [id], onDelete: Cascade)
+  impactId         String
+  impact           ConsumerImpact   @relation(fields: [impactId], references: [id], onDelete: Cascade)
+  status           AiRunStatus      @default(PENDING)
+  model            String           @db.VarChar(120)
+  promptVersion    String           @default("phase4-v1") @db.VarChar(60)
+  temperature      Float?
+  inputHash        String?          @db.Char(64)
+  outputHash       String?          @db.Char(64)
+  promptTokens     Int?
+  completionTokens Int?
+  totalTokens      Int?
+  startedAt        DateTime?
+  completedAt      DateTime?
+  durationMs       Int?
+  errorMessage     String?          @db.Text
+  tasks            AgentTask[]
+  repairProposals  RepairProposal[]
+  createdAt        DateTime         @default(now())
+
+  @@index([projectId])
+  @@index([consumerId])
+  @@index([contractChangeId])
+  @@index([impactId])
+  @@index([status])
+  @@index([createdAt])
+}
+
+model AgentTask {
+  id               String          @id @default(cuid())
+  aiRunId          String
+  aiRun            AiRun           @relation(fields: [aiRunId], references: [id], onDelete: Cascade)
+  taskType         AgentTaskType
+  status           AgentTaskStatus @default(PENDING)
+  promptVersion    String          @default("phase4-v1") @db.VarChar(60)
+  inputSummary     String?         @db.Text
+  outputSummary    String?         @db.Text
+  promptTokens     Int?
+  completionTokens Int?
+  totalTokens      Int?
+  startedAt        DateTime?
+  completedAt      DateTime?
+  durationMs       Int?
+  errorMessage     String?         @db.Text
+  createdAt        DateTime        @default(now())
+
+  @@unique([aiRunId, taskType])
+  @@index([status])
+}
+
+model RepairProposal {
+  id                  String               @id @default(cuid())
+  aiRunId             String
+  aiRun               AiRun                @relation(fields: [aiRunId], references: [id], onDelete: Cascade)
+  impactId            String
+  impact              ConsumerImpact       @relation(fields: [impactId], references: [id], onDelete: Cascade)
+  title               String               @db.VarChar(255)
+  summary             String               @db.Text
+  reasoning           String               @db.Text
+  confidence          AiConfidence
+  risk                RepairRisk
+  status              RepairProposalStatus @default(PROPOSED)
+  originalFilePath    String               @db.VarChar(1000)
+  originalCode        String               @db.LongText
+  proposedCode        String               @db.LongText
+  diff                String               @db.LongText
+  validationMessage   String?              @db.Text
+  originalCodeHash    String               @db.Char(64)
+  proposalHash        String               @db.Char(64)
+  tests               TestProposal[]
+  reviews             RepairReview[]
+  auditLogs           RepairAuditLog[]
+  repairRuns          RepairRun[]
+  patchApplications   PatchApplication[]
+  validationAuditLogs ValidationAuditLog[]
+  githubAnalysisId    String?
+  githubAnalysis      GitHubAnalysis?      @relation(fields: [githubAnalysisId], references: [id], onDelete: SetNull)
+  createdAt           DateTime             @default(now())
+  updatedAt           DateTime             @updatedAt
+
+  @@index([aiRunId])
+  @@index([impactId])
+  @@index([status])
+  @@index([risk])
+  @@index([githubAnalysisId])
+  @@index([createdAt])
+}
+
+model TestProposal {
+  id               String             @id @default(cuid())
+  repairProposalId String
+  repairProposal   RepairProposal     @relation(fields: [repairProposalId], references: [id], onDelete: Cascade)
+  framework        String             @db.VarChar(120)
+  testType         String             @db.VarChar(120)
+  filePath         String             @db.VarChar(1000)
+  testCode         String             @db.LongText
+  reason           String             @db.Text
+  status           TestProposalStatus @default(PROPOSED)
+  createdAt        DateTime           @default(now())
+
+  @@index([repairProposalId])
+  @@index([status])
+}
+
+model RepairReview {
+  id               String               @id @default(cuid())
+  repairProposalId String
+  repairProposal   RepairProposal       @relation(fields: [repairProposalId], references: [id], onDelete: Cascade)
+  reviewerId       String
+  reviewer         User                 @relation(fields: [reviewerId], references: [id], onDelete: Cascade)
+  decision         RepairReviewDecision
+  reason           String?              @db.Text
+  createdAt        DateTime             @default(now())
+
+  @@index([repairProposalId])
+  @@index([reviewerId])
+  @@index([decision])
+}
+
+model RepairAuditLog {
+  id               String            @id @default(cuid())
+  repairProposalId String
+  repairProposal   RepairProposal    @relation(fields: [repairProposalId], references: [id], onDelete: Cascade)
+  userId           String?
+  user             User?             @relation(fields: [userId], references: [id], onDelete: SetNull)
+  action           RepairAuditAction
+  metadata         Json?
+  createdAt        DateTime          @default(now())
+
+  @@index([repairProposalId])
+  @@index([userId])
+  @@index([action])
+}
+
+model RepairRun {
+  id                 String               @id @default(cuid())
+  repairProposalId   String
+  repairProposal     RepairProposal       @relation(fields: [repairProposalId], references: [id], onDelete: Cascade)
+  consumerId         String
+  consumer           Consumer             @relation(fields: [consumerId], references: [id], onDelete: Cascade)
+  projectId          String
+  project            Project              @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  status             RepairRunStatus      @default(PENDING)
+  workspacePath      String?              @db.VarChar(1000)
+  containerId        String?              @db.VarChar(255)
+  validatedSourceCommitSha String?        @db.VarChar(100)
+  validatedPatchHash String?              @db.Char(64)
+  validatedContractVersionId String?
+  startedAt          DateTime?
+  completedAt        DateTime?
+  durationMs         Int?
+  errorMessage       String?              @db.Text
+  validationRuns     ValidationRun[]
+  validationResult   ValidationResult?
+  artifacts          ValidationArtifact[]
+  patchApplication   PatchApplication?
+  baselineValidation BaselineValidation?
+  pactValidation     PactValidation?
+  repairVerification RepairVerification?
+  repairImpactResult RepairImpactResult?
+  auditLogs          ValidationAuditLog[]
+  githubBranches     GitHubRepairBranch[]
+  githubCommits      GitHubRepairCommit[]
+  githubPullRequests GitHubPullRequest[]
+  githubCheckStatuses GitHubCheckStatus[]
+  githubOperations   GitHubOperation[]
+  createdAt          DateTime             @default(now())
+  updatedAt          DateTime             @updatedAt
+
+  @@index([repairProposalId])
+  @@index([consumerId])
+  @@index([projectId])
+  @@index([status])
+  @@index([createdAt])
+}
+
+model ValidationRun {
+  id          String               @id @default(cuid())
+  repairRunId String
+  repairRun   RepairRun            @relation(fields: [repairRunId], references: [id], onDelete: Cascade)
+  stage       ValidationStage
+  status      ValidationRunStatus  @default(PENDING)
+  command     String?              @db.VarChar(255)
+  exitCode    Int?
+  durationMs  Int?
+  stdout      String?              @db.LongText
+  stderr      String?              @db.LongText
+  summary     String?              @db.Text
+  startedAt   DateTime?
+  completedAt DateTime?
+  artifacts   ValidationArtifact[]
+  createdAt   DateTime             @default(now())
+
+  @@index([repairRunId])
+  @@index([stage])
+  @@index([status])
+  @@index([createdAt])
+}
+
+model ValidationResult {
+  id              String                  @id @default(cuid())
+  repairRunId     String                  @unique
+  repairRun       RepairRun               @relation(fields: [repairRunId], references: [id], onDelete: Cascade)
+  overallStatus   ValidationOverallStatus
+  buildStatus     ValidationRunStatus
+  testStatus      ValidationRunStatus
+  contractStatus  ValidationRunStatus
+  typecheckStatus ValidationRunStatus
+  lintStatus      ValidationRunStatus
+  pactStatus      ValidationRunStatus
+  summary         String                  @db.Text
+  score           Int                     @default(0)
+  createdAt       DateTime                @default(now())
+
+  @@index([overallStatus])
+  @@index([createdAt])
+}
+
+model ValidationArtifact {
+  id              String                 @id @default(cuid())
+  repairRunId     String
+  repairRun       RepairRun              @relation(fields: [repairRunId], references: [id], onDelete: Cascade)
+  validationRunId String?
+  validationRun   ValidationRun?         @relation(fields: [validationRunId], references: [id], onDelete: Cascade)
+  type            ValidationArtifactType
+  name            String                 @db.VarChar(255)
+  path            String?                @db.VarChar(1000)
+  size            Int
+  createdAt       DateTime               @default(now())
+
+  @@index([repairRunId])
+  @@index([validationRunId])
+  @@index([type])
+}
+
+model PatchApplication {
+  id               String                 @id @default(cuid())
+  repairRunId      String                 @unique
+  repairRun        RepairRun              @relation(fields: [repairRunId], references: [id], onDelete: Cascade)
+  repairProposalId String
+  repairProposal   RepairProposal         @relation(fields: [repairProposalId], references: [id], onDelete: Cascade)
+  status           PatchApplicationStatus @default(PENDING)
+  filesChanged     Int                    @default(0)
+  linesAdded       Int                    @default(0)
+  linesRemoved     Int                    @default(0)
+  originalHash     String?                @db.Char(64)
+  resultHash       String?                @db.Char(64)
+  patchHash        String?                @db.Char(64)
+  errorMessage     String?                @db.Text
+  createdAt        DateTime               @default(now())
+
+  @@index([repairProposalId])
+  @@index([status])
+}
+
+model BaselineValidation {
+  id          String                  @id @default(cuid())
+  repairRunId String                  @unique
+  repairRun   RepairRun               @relation(fields: [repairRunId], references: [id], onDelete: Cascade)
+  status      ValidationOverallStatus @default(NOT_VALIDATED)
+  typecheck   ValidationRunStatus     @default(SKIPPED)
+  lint        ValidationRunStatus     @default(SKIPPED)
+  test        ValidationRunStatus     @default(SKIPPED)
+  build       ValidationRunStatus     @default(SKIPPED)
+  contract    ValidationRunStatus     @default(SKIPPED)
+  createdAt   DateTime                @default(now())
+}
+
+model PactValidation {
+  id           String               @id @default(cuid())
+  repairRunId  String               @unique
+  repairRun    RepairRun            @relation(fields: [repairRunId], references: [id], onDelete: Cascade)
+  consumerName String               @db.VarChar(120)
+  providerName String               @db.VarChar(120)
+  status       PactValidationStatus @default(NOT_CONFIGURED)
+  result       Json?
+  createdAt    DateTime             @default(now())
+}
+
+model RepairVerification {
+  id             String                   @id @default(cuid())
+  repairRunId    String                   @unique
+  repairRun      RepairRun                @relation(fields: [repairRunId], references: [id], onDelete: Cascade)
+  status         RepairVerificationStatus @default(NOT_VALIDATED)
+  score          Int                      @default(0)
+  summary        String                   @db.Text
+  requiredChecks Json?
+  createdAt      DateTime                 @default(now())
+
+  @@index([status])
+}
+
+model RepairImpactResult {
+  id               String                 @id @default(cuid())
+  repairRunId      String                 @unique
+  repairRun        RepairRun              @relation(fields: [repairRunId], references: [id], onDelete: Cascade)
+  originalImpactId String
+  status           RepairImpactResolution @default(UNKNOWN)
+  affectedBefore   Boolean                @default(true)
+  affectedAfter    Boolean                @default(false)
+  summary          String                 @db.Text
+  createdAt        DateTime               @default(now())
+
+  @@index([originalImpactId])
+  @@index([status])
+}
+
+model ValidationAuditLog {
+  id               String                @id @default(cuid())
+  repairRunId      String
+  repairRun        RepairRun             @relation(fields: [repairRunId], references: [id], onDelete: Cascade)
+  userId           String?
+  user             User?                 @relation(fields: [userId], references: [id], onDelete: SetNull)
+  projectId        String?
+  project          Project?              @relation(fields: [projectId], references: [id], onDelete: SetNull)
+  consumerId       String?
+  consumer         Consumer?             @relation(fields: [consumerId], references: [id], onDelete: SetNull)
+  repairProposalId String?
+  repairProposal   RepairProposal?       @relation(fields: [repairProposalId], references: [id], onDelete: SetNull)
+  action           ValidationAuditAction
+  metadata         Json?
+  createdAt        DateTime              @default(now())
+
+  @@index([repairRunId])
+  @@index([userId])
+  @@index([projectId])
+  @@index([consumerId])
+  @@index([repairProposalId])
+  @@index([action])
+  @@index([createdAt])
+}
+
+model GitHubConnection {
+  id             String                 @id @default(cuid())
+  userId         String
+  user           User                   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  githubUserId   String?                @db.VarChar(100)
+  githubUsername String                 @db.VarChar(120)
+  installationId String                 @db.VarChar(100)
+  encryptedAccessToken String?          @db.Text
+  accessTokenDigest String?             @db.Char(64)
+  tokenExpiresAt DateTime?
+  status         GitHubConnectionStatus @default(ACTIVE)
+  connectedAt    DateTime               @default(now())
+  lastSyncedAt   DateTime?
+  repositories   GitHubRepository[]
+  operations     GitHubOperation[]
+  createdAt      DateTime               @default(now())
+  updatedAt      DateTime               @updatedAt
+
+  @@unique([userId, installationId])
+  @@index([userId])
+  @@index([installationId])
+  @@index([accessTokenDigest])
+  @@index([status])
+}
+
+model GitHubRepository {
+  id                 String                    @id @default(cuid())
+  connectionId       String
+  connection         GitHubConnection          @relation(fields: [connectionId], references: [id], onDelete: Cascade)
+  githubRepositoryId String                    @db.VarChar(100)
+  owner              String                    @db.VarChar(120)
+  name               String                    @db.VarChar(160)
+  fullName           String                    @db.VarChar(300)
+  htmlUrl            String                    @db.VarChar(500)
+  cloneUrl           String?                   @db.VarChar(500)
+  defaultBranch      String                    @db.VarChar(160)
+  private            Boolean                   @default(false)
+  visibility         String                    @db.VarChar(40)
+  language           String?                   @db.VarChar(120)
+  description        String?                   @db.Text
+  installationId     String                    @db.VarChar(100)
+  status             GitHubRepositoryStatus    @default(SYNCED)
+  lastSyncedAt       DateTime?
+  projects           Project[]
+  consumers          Consumer[]
+  configurations     RepositoryConfiguration[]
+  repairBranches     GitHubRepairBranch[]
+  pullRequests       GitHubPullRequest[]
+  providerAnalyses   GitHubAnalysis[]          @relation("ProviderRepositoryAnalyses")
+  operations         GitHubOperation[]
+  createdAt          DateTime                  @default(now())
+  updatedAt          DateTime                  @updatedAt
+
+  @@unique([connectionId, githubRepositoryId])
+  @@index([connectionId])
+  @@index([fullName])
+  @@index([installationId])
+  @@index([status])
+}
+
+model RepositoryConfiguration {
+  id                 String           @id @default(cuid())
+  githubRepositoryId String
+  githubRepository   GitHubRepository @relation(fields: [githubRepositoryId], references: [id], onDelete: Cascade)
+  projectId          String
+  project            Project          @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  role               RepositoryRole
+  contractPath       String?          @db.VarChar(1000)
+  sourceDirectory    String?          @db.VarChar(1000)
+  packageManager     String?          @db.VarChar(40)
+  baseBranch         String           @db.VarChar(160)
+  validationConfig   Json?
+  createdAt          DateTime         @default(now())
+  updatedAt          DateTime         @updatedAt
+
+  @@unique([githubRepositoryId, projectId, role])
+  @@index([projectId])
+  @@index([role])
+}
+
+model GitHubRepairBranch {
+  id            String                   @id @default(cuid())
+  repairRunId   String
+  repairRun     RepairRun                @relation(fields: [repairRunId], references: [id], onDelete: Cascade)
+  repositoryId  String
+  repository    GitHubRepository         @relation(fields: [repositoryId], references: [id], onDelete: Cascade)
+  branchName    String                   @db.VarChar(255)
+  baseBranch    String                   @db.VarChar(160)
+  baseCommitSha String                   @db.VarChar(100)
+  headCommitSha String?                  @db.VarChar(100)
+  status        GitHubRepairBranchStatus @default(CREATING)
+  errorMessage  String?                  @db.Text
+  commits       GitHubRepairCommit[]
+  pullRequests  GitHubPullRequest[]
+  createdAt     DateTime                 @default(now())
+  updatedAt     DateTime                 @updatedAt
+
+  @@unique([repositoryId, branchName])
+  @@index([repairRunId])
+  @@index([repositoryId])
+  @@index([status])
+}
+
+model GitHubRepairCommit {
+  id           String             @id @default(cuid())
+  repairRunId  String
+  repairRun    RepairRun          @relation(fields: [repairRunId], references: [id], onDelete: Cascade)
+  branchId     String
+  branch       GitHubRepairBranch @relation(fields: [branchId], references: [id], onDelete: Cascade)
+  commitSha    String             @db.VarChar(100)
+  message      String             @db.VarChar(500)
+  filesChanged Int                @default(0)
+  createdAt    DateTime           @default(now())
+
+  @@index([repairRunId])
+  @@index([branchId])
+  @@index([commitSha])
+}
+
+model GitHubPullRequest {
+  id             String                  @id @default(cuid())
+  repairRunId    String
+  repairRun      RepairRun               @relation(fields: [repairRunId], references: [id], onDelete: Cascade)
+  repositoryId   String
+  repository     GitHubRepository        @relation(fields: [repositoryId], references: [id], onDelete: Cascade)
+  branchId       String
+  branch         GitHubRepairBranch      @relation(fields: [branchId], references: [id], onDelete: Cascade)
+  githubPrNumber Int
+  title          String                  @db.VarChar(500)
+  body           String                  @db.LongText
+  url            String                  @db.VarChar(500)
+  baseBranch     String                  @db.VarChar(160)
+  headBranch     String                  @db.VarChar(255)
+  state          GitHubPullRequestStatus @default(DRAFT)
+  draft          Boolean                 @default(true)
+  mergeable      Boolean?
+  mergeState     String?                 @db.VarChar(120)
+  checks         GitHubCheckStatus[]
+  createdAt      DateTime                @default(now())
+  updatedAt      DateTime                @updatedAt
+  closedAt       DateTime?
+  mergedAt       DateTime?
+
+  @@unique([repositoryId, githubPrNumber])
+  @@unique([repairRunId])
+  @@index([repositoryId])
+  @@index([branchId])
+  @@index([state])
+}
+
+model GitHubCheckStatus {
+  id          String                @id @default(cuid())
+  repairRunId String
+  repairRun   RepairRun             @relation(fields: [repairRunId], references: [id], onDelete: Cascade)
+  prId        String
+  pullRequest GitHubPullRequest     @relation(fields: [prId], references: [id], onDelete: Cascade)
+  checkName   String                @db.VarChar(255)
+  status      GitHubCheckRunStatus  @default(UNKNOWN)
+  conclusion  GitHubCheckConclusion @default(UNKNOWN)
+  url         String?               @db.VarChar(500)
+  startedAt   DateTime?
+  completedAt DateTime?
+  updatedAt   DateTime              @updatedAt
+
+  @@unique([prId, checkName])
+  @@index([repairRunId])
+  @@index([status])
+  @@index([conclusion])
+}
+
+model GitHubWebhookEvent {
+  id                 String                   @id @default(cuid())
+  deliveryId         String                   @unique @db.VarChar(120)
+  eventName          String                   @db.VarChar(120)
+  action             String?                  @db.VarChar(120)
+  installationId     String?                  @db.VarChar(100)
+  repositoryFullName String?                  @db.VarChar(300)
+  status             GitHubWebhookEventStatus @default(RECEIVED)
+  payload            Json?
+  errorMessage       String?                  @db.Text
+  receivedAt         DateTime                 @default(now())
+  processedAt        DateTime?
+
+  @@index([eventName])
+  @@index([installationId])
+  @@index([status])
+}
+
+model GitHubOperation {
+  id           String                @id @default(cuid())
+  type         GitHubOperationType
+  status       GitHubOperationStatus @default(PENDING)
+  userId       String?
+  user         User?                 @relation(fields: [userId], references: [id], onDelete: SetNull)
+  projectId    String?
+  project      Project?              @relation(fields: [projectId], references: [id], onDelete: SetNull)
+  connectionId String?
+  connection   GitHubConnection?     @relation(fields: [connectionId], references: [id], onDelete: SetNull)
+  repositoryId String?
+  repository   GitHubRepository?     @relation(fields: [repositoryId], references: [id], onDelete: SetNull)
+  repairRunId  String?
+  repairRun    RepairRun?            @relation(fields: [repairRunId], references: [id], onDelete: SetNull)
+  message      String                @db.VarChar(1000)
+  metadata     Json?
+  createdAt    DateTime              @default(now())
+
+  @@index([type])
+  @@index([status])
+  @@index([userId])
+  @@index([projectId])
+  @@index([connectionId])
+  @@index([repositoryId])
+  @@index([repairRunId])
+  @@index([createdAt])
+}
+
+model GitHubAnalysis {
+  id                    String                @id @default(cuid())
+  userId                String
+  user                  User                  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  projectId             String
+  project               Project               @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  providerRepositoryId  String
+  providerRepository    GitHubRepository       @relation("ProviderRepositoryAnalyses", fields: [providerRepositoryId], references: [id], onDelete: Cascade)
+  providerBranch        String                @db.VarChar(160)
+  providerBaseCommitSha String?               @db.VarChar(100)
+  providerTargetCommitSha String?             @db.VarChar(100)
+  consumerRepositoryIds Json
+  consumerBranches      Json?
+  status                GitHubAnalysisStatus  @default(QUEUED)
+  summary               String?               @db.Text
+  errorMessage          String?               @db.Text
+  workspacePath         String?               @db.VarChar(1000)
+  steps                 GitHubAnalysisStep[]
+  repairProposals       RepairProposal[]
+  createdAt             DateTime              @default(now())
+  updatedAt             DateTime              @updatedAt
+  startedAt             DateTime?
+  completedAt           DateTime?
+  durationMs            Int?
+
+  @@index([userId])
+  @@index([projectId])
+  @@index([providerRepositoryId])
+  @@index([status])
+  @@index([createdAt])
+  @@index([projectId, status, createdAt], map: "GitHubAnalysis_project_status_created_idx")
+}
+
+model GitHubAnalysisStep {
+  id          String                   @id @default(cuid())
+  analysisId  String
+  analysis    GitHubAnalysis           @relation(fields: [analysisId], references: [id], onDelete: Cascade)
+  name        GitHubAnalysisStepName
+  status      GitHubAnalysisStepStatus @default(PENDING)
+  summary     String?                  @db.Text
+  metadata    Json?
+  startedAt   DateTime?
+  completedAt DateTime?
+  createdAt   DateTime                 @default(now())
+
+  @@unique([analysisId, name])
+  @@index([analysisId])
+  @@index([status])
+}
+
+model Notification {
+  id         String           @id @default(cuid())
+  userId     String
+  user       User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  projectId  String?
+  type       NotificationType
+  title      String           @db.VarChar(255)
+  message    String           @db.VarChar(1000)
+  resourceType String?        @db.VarChar(120)
+  resourceId String?          @db.VarChar(191)
+  read       Boolean          @default(false)
+  createdAt  DateTime         @default(now())
+  readAt     DateTime?
+
+  @@index([userId])
+  @@index([projectId])
+  @@index([type])
+  @@index([read])
+  @@index([createdAt])
+}
+
+model ActivityLog {
+  id           String         @id @default(cuid())
+  userId       String?
+  user         User?          @relation(fields: [userId], references: [id], onDelete: SetNull)
+  projectId    String?
+  project      Project?       @relation(fields: [projectId], references: [id], onDelete: SetNull)
+  action       String         @db.VarChar(160)
+  resourceType String         @db.VarChar(120)
+  resourceId   String?
+  title        String         @db.VarChar(255)
+  message      String         @db.VarChar(1000)
+  result       ActivityResult @default(INFO)
+  metadata     Json?
+  createdAt    DateTime       @default(now())
+
+  @@index([userId])
+  @@index([projectId])
+  @@index([action])
+  @@index([resourceType])
+  @@index([result])
+  @@index([createdAt])
+}

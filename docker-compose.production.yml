@@ -1,0 +1,65 @@
+services:
+  mysql:
+    image: mysql:8.4
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: contractguard
+      MYSQL_USER: contractguard
+      MYSQL_PASSWORD: ${DB_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+    volumes:
+      - mysql-data:/var/lib/mysql
+    networks:
+      - internal
+
+  api:
+    image: contractguard-api:latest
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      PORT: 4000
+      DATABASE_URL: ${DATABASE_URL}
+      JWT_SECRET: ${JWT_SECRET}
+      ENCRYPTION_KEY: ${ENCRYPTION_KEY}
+      FRONTEND_URL: ${FRONTEND_URL}
+      OLLAMA_BASE_URL: http://ollama:11434
+    depends_on:
+      mysql:
+        condition: service_started
+    ports:
+      - "4000:4000"
+    networks:
+      - internal
+      - public
+
+  web:
+    image: contractguard-web:latest
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL}
+      PORT: 3000
+      HOSTNAME: 0.0.0.0
+    depends_on:
+      - api
+    ports:
+      - "3000:3000"
+    networks:
+      - public
+
+  ollama:
+    image: ollama/ollama:0.11.4
+    restart: unless-stopped
+    volumes:
+      - ollama-data:/root/.ollama
+    networks:
+      - internal
+
+volumes:
+  mysql-data:
+  ollama-data:
+
+networks:
+  public:
+  internal:
+    internal: true
